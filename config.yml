@@ -1,0 +1,93 @@
+# Nick gracza, na którym odpalają się zdarzenia (puste = pierwszy gracz online)
+target-player: ""
+# Port overlayu (OBS Browser Source: http://IP_SERWERA:PORT/)
+overlay-port: 8765
+label: "KLAUN"
+seconds-per-coin: 15
+start-seconds: 3600
+like-goal: 15000
+# %p = nick gracza. Komendy wykonuje konsola.
+events:
+  - at: 25
+    name: Pajączki
+    commands:
+      - "execute at %p run summon minecraft:cave_spider ~2 ~ ~"
+      - "execute at %p run summon minecraft:cave_spider ~-2 ~ ~"
+      - "execute at %p run summon minecraft:cave_spider ~ ~ ~2"
+  - at: 50
+    name: Drżenie
+    commands:
+      - "effect give %p minecraft:nausea 8 1 true"
+  - at: 75
+    name: Siadanie
+    commands:
+      - "effect give %p minecraft:slowness 5 6 true"
+      - 'title %p title {"text":"SIADAJ!","color":"red"}'
+  - at: 100
+    name: Taniec
+    commands:
+      - "effect give %p minecraft:speed 10 2 true"
+      - "execute at %p run particle minecraft:note ~ ~2 ~ 1 1 1 1 40"
+  - at: 200
+    name: Opowieść
+    commands:
+      - 'title %p title {"text":"OPOWIEŚĆ","color":"red"}'
+  - at: 350
+    name: Podskoki
+    commands:
+      - "effect give %p minecraft:jump_boost 10 4 true"
+  - at: 500
+    name: Przebudzenie
+    commands:
+      - "execute at %p run playsound minecraft:entity.wither.spawn master %p"
+      - "effect give %p minecraft:blindness 3 0 true"
+  - at: 750
+    name: Awaria prądu
+    commands:
+      - "effect give %p minecraft:darkness 15 0 true"
+  - at: 1000
+    name: Upadek
+    commands:
+      - "execute at %p run tp %p ~ ~20 ~"
+  - at: 1500
+    name: Opętanie
+    commands:
+      - "effect give %p minecraft:nausea 15 3 true"
+      - "effect give %p minecraft:blindness 3 0 true"
+      - "execute at %p run playsound minecraft:ambient.cave master %p"
+  - at: 2000
+    name: Cyrk chaosu
+    commands:
+      - "execute at %p run summon minecraft:zombie ~3 ~ ~"
+      - "execute at %p run summon minecraft:pig ~-3 ~ ~"
+      - "execute at %p run summon minecraft:chicken ~ ~ ~3"
+      - "effect give %p minecraft:speed 15 3 true"
+  - at: 2200
+    name: 10 pompek
+    commands:
+      - 'title %p title {"text":"10 POMPEK!","color":"gold"}'
+  - at: 2500
+    name: Herobrine
+    commands:
+      - "execute at %p run summon minecraft:lightning_bolt ~5 ~ ~"
+      - "execute at %p run playsound minecraft:ambient.cave master %p"
+      - 'title %p title {"text":"HEROBRINE","color":"white"}'
+  - at: 3000
+    name: Lewitacja
+    commands:
+      - "effect give %p minecraft:levitation 8 1 true"
+      - "effect give %p minecraft:slow_falling 20 0 true"
+  - at: 3500
+    name: Demon
+    commands:
+      - "execute at %p run summon minecraft:wither_skeleton ~3 ~ ~"
+      - "effect give %p minecraft:glowing 15 0 true"
+      - 'title %p title {"text":"DEMON","color":"dark_red"}'
+  - at: 4000
+    name: Apokalipsa
+    commands:
+      - "weather thunder"
+      - "time set midnight"
+      - "execute at %p run summon minecraft:zombie ~4 ~ ~"
+      - "execute at %p run summon minecraft:zombie ~-4 ~ ~"
+      - "execute at %p run summon minecraft:lightning_bolt ~6 ~ ~"

@@ -1,0 +1,13 @@
+name: TikLive
+version: 1.0.0
+main: pl.daniel.tiklive.TikLive
+api-version: "1.20"
+description: Zdarzenia za prezenty TikTok LIVE + overlay
+commands:
+  tt:
+    description: TikLive
+    usage: /tt <gift|like|start|stop|reset|event|reload>
+    permission: tiklive.admin
+permissions:
+  tiklive.admin:
+    default: op
